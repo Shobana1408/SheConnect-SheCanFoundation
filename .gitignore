@@ -1,0 +1,34 @@
+# Java compiled files
+*.class
+
+# Build folders
+target/
+build/
+out/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Server/runtime files
+src/main/webapp/WEB-INF/classes/
+src/main/webapp/WEB-INF/lib/*.jar
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+
+# Tomcat files
+work/
+temp/
+logs/

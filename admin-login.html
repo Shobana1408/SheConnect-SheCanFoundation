@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login | SheConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="login-section login-bg">
+    <div class="login-card">
+
+        <div class="login-logo">
+            <img src="images/logo.png" alt="She Can Foundation Logo">
+        </div>
+
+        <h2>Admin Login</h2>
+        <p>Login to manage submitted support and volunteer requests.</p>
+
+        <div id="loginMessage" class="login-message"></div>
+
+        <form action="adminLogin" method="post" onsubmit="return validateAdminLogin()">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter admin username">
+                <small id="usernameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter admin password">
+                <small id="passwordError"></small>
+            </div>
+
+            <button type="submit" class="btn primary-btn full-btn">Login</button>
+        </form>
+		<a href="admin-register.html" class="back-link">New admin? Register here</a>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+</section>
+
+<script src="js/script.js"></script>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const messageBox = document.getElementById("loginMessage");
+
+    if (params.get("error") === "invalid") {
+        messageBox.innerHTML = "Invalid username or password.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("error") === "empty") {
+        messageBox.innerHTML = "Please enter username and password.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("logout") === "true") {
+        messageBox.innerHTML = "You have logged out successfully.";
+        messageBox.classList.add("success-message");
+    }
+	if (params.get("registered") === "true") {
+    messageBox.innerHTML = "Registration successful. Please login.";
+    messageBox.classList.add("success-message");
+}
+</script>
+
+</body>
+</html>

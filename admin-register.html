@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Register | SheConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="login-section login-bg">
+    <div class="login-card">
+
+        <div class="login-logo">
+            <img src="images/logo.png" alt="She Can Foundation Logo">
+        </div>
+
+        <h2>Admin Register</h2>
+        <p>Create an admin account to manage SheConnect requests.</p>
+
+        <div id="registerMessage" class="login-message"></div>
+
+        <form action="adminRegister" method="post" onsubmit="return validateAdminRegister()">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Create username">
+                <small id="usernameError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Create password">
+                <small id="passwordError"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm password">
+                <small id="confirmPasswordError"></small>
+            </div>
+
+            <button type="submit" class="btn primary-btn full-btn">Register</button>
+        </form>
+
+        <a href="admin-login.html" class="back-link">Already have an account? Login</a>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </div>
+</section>
+
+<script src="js/script.js"></script>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const messageBox = document.getElementById("registerMessage");
+
+    if (params.get("error") === "empty") {
+        messageBox.innerHTML = "Please fill all fields.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("error") === "username") {
+        messageBox.innerHTML = "Username must be at least 4 characters.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("error") === "password") {
+        messageBox.innerHTML = "Password must be at least 6 characters.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("error") === "match") {
+        messageBox.innerHTML = "Passwords do not match.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("error") === "exists") {
+        messageBox.innerHTML = "Username already exists.";
+        messageBox.classList.add("error-message");
+    }
+
+    if (params.get("error") === "failed") {
+        messageBox.innerHTML = "Registration failed. Please try again.";
+        messageBox.classList.add("error-message");
+    }
+</script>
+
+</body>
+</html>
